@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026 | To My Best Friends</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Dancing+Script:wght@600&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --neon-blue: #00f2ff;
+            --neon-pink: #ff00e1;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text-main: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- Background Canvas --- */
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #111 0%, #050505 100%);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0, 242, 255, 0.5));
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            line-height: 1.6;
+            opacity: 0.8;
+            letter-spacing: 1px;
+        }
+
+        /* --- Friends Section --- */
+        .section-title {
+            text-align: center;
+            padding: 100px 0 50px;
+            font-size: 2.5rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .polaroid {
+            background: var(--glass);
+            padding: 15px 15px 40px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .polaroid:hover {
+            transform: translateY(-10px) rotate(2deg);
+            border-color: var(--neon-blue);
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.2);
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            filter: grayscale(40%);
+            transition: 0.4s;
+        }
+
+        .polaroid:hover img {
+            filter: grayscale(0%);
+        }
+
+        .personal-msg {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            transition: 0.4s;
+            font-style: italic;
+            color: var(--neon-blue);
+        }
+
+        .polaroid:hover .personal-msg {
+            bottom: 0;
+        }
+
+        /* --- Memories Section --- */
+        .timeline {
+            max-width: 800px;
+            margin: 100px auto;
+            padding: 0 20px;
+            border-left: 2px solid var(--glass);
+        }
+
+        .timeline-item {
+            margin-bottom: 50px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 5px;
+            width: 18px;
+            height: 18px;
+            background: var(--neon-pink);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        /* --- Letter Section --- */
+        .letter-container {
+            max-width: 700px;
+            margin: 100px auto;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            border: 1px solid var(--glass);
+        }
+
+        .letter {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            line-height: 1.8;
+            color: #f0f0f0;
+        }
+
+        /* --- Final Section --- */
+        .final {
+            text-align: center;
+            padding: 150px 20px;
+        }
+
+        .neon-btn {
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            background: transparent;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            margin-top: 30px;
+            border-radius: 5px;
+        }
+
+        .neon-btn:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 40px var(--neon-blue);
+        }
+
+        .neon-btn:active {
+            transform: scale(0.95);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <section class="hero">
+        <h1 data-aos="zoom-out" data-aos-duration="2000">Happy New Year 2026 ✨</h1>
+        <p data-aos="fade-up" data-aos-delay="500">
+            A new chapter for our growth, a deeper bond for our friendship, 
+            and a million more memories waiting to be made.
+        </p>
+    </section>
+
+    <h2 class="section-title" data-aos="fade-up">The Day Ones</h2>
+    <div class="friends-grid">
+        <div class="polaroid" data-aos="fade-up">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=500&q=80" alt="Friend">
+            <div class="personal-msg">"Thanks for staying through the late-night existential crises. 2026 is our year! 🥂"</div>
+        </div>
+        <div class="polaroid" data-aos="fade-up" data-aos-delay="200">
+            <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=500&q=80" alt="Friend">
+            <div class="personal-msg">"To more unplanned road trips and inside jokes that only we understand. Love you! ✨"</div>
+        </div>
+        <div class="polaroid" data-aos="fade-up" data-aos-delay="400">
+            <img src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=500&q=80" alt="Friend">
+            <div class="personal-msg">"You've seen my worst and still stuck around. Here's to more chaos in 2026! 🤘"</div>
+        </div>
+    </div>
+
+    <h2 class="section-title" data-aos="fade-up">2025 Highlights</h2>
+    <div class="timeline">
+        <div class="timeline-item" data-aos="fade-left">
+            <h3>The Growth</h3>
+            <p>We learned that it's okay not to have everything figured out. We grew stronger, together.</p>
+        </div>
+        <div class="timeline-item" data-aos="fade-left">
+            <h3>The Laughs</h3>
+            <p>That one summer night where we laughed until we couldn't breathe. Pure magic.</p>
+        </div>
+        <div class="timeline-item" data-aos="fade-left">
+            <h3>The Lessons</h3>
+            <p>Every setback was just a setup for this comeback. We're ready for 2026.</p>
+        </div>
+    </div>
+
+    <div class="letter-container" data-aos="fade-up">
+        <div class="letter">
+            Dear Friends,<br><br>
+            Thank you for being the highlight of my 2025. Life is a bit messy, but having you all by my side makes the journey beautiful. I don't say it enough, but I'm truly grateful for every text, every call, and every silent moment we shared.<br><br>
+            Let's make the next 365 days count. <br><br>
+            Always, <br>
+            [Your Name]
+        </div>
+    </div>
+
+    <section class="final">
+        <h2 data-aos="zoom-in">Here’s to more memories, madness, and magic ✨</h2>
+        <button class="neon-btn" onclick="celebrate()">Cheers to 2026 🥂</button>
+    </section>
+
+    <footer>Made with ❤️ for the best squad</footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({ duration: 1200, once: false });
+
+        // Fireworks Logic
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 8,
+                    y: (Math.random() - 0.5) * 8
+                };
+                this.opacity = 1;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            update() {
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.opacity -= 0.01;
+            }
+        }
+
+        function spawnFirework() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height * 0.5;
+            const colors = ['#00f2ff', '#ff00e1', '#ffffff', '#ffff00'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            for (let i = 0; i < 40; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(5, 5, 5, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach((p, i) => {
+                if (p.opacity > 0) {
+                    p.update();
+                    p.draw();
+                } else {
+                    particles.splice(i, 1);
+                }
+            });
+
+            if (Math.random() < 0.05) spawnFirework();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        function celebrate() {
+            for(let i=0; i<5; i++) {
+                setTimeout(spawnFirework, i * 200);
+            }
+            alert("Cheers to a legendary 2026! 🥂🔥");
+        }
+    </script>
+</body>
+</html>
